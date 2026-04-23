@@ -1,0 +1,537 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--bg:#0f0f1a;--bg2:#1a1a2e;--bg3:#16213e;--card:#1e1e3a;--card2:#252545;
+--text:#e8e8ff;--text2:#a0a0c0;--text3:#6060a0;
+--purple:#7c5cbf;--purple2:#9b7de8;--gold:#f5a623;--gold2:#ffcf5c;
+--green:#2ecc71;--cyan:#0dd3d3;--pink:#e040fb;--red:#ff5252;
+--border:rgba(255,255,255,0.08);--radius:14px;--radius-sm:8px
+}
+[data-theme="light"]{
+--bg:#f5f7ff;--bg2:#eef1fb;--bg3:#e8ecf8;--card:#fff;--card2:#f0f3ff;
+--text:#1a1a3a;--text2:#5a5a8a;--text3:#9a9ac0;
+--purple:#6a4fb8;--purple2:#8b6fd8;--gold:#e09400;--gold2:#f5b800;
+--green:#1a9e5a;--cyan:#0aa8a8;--pink:#c030d0;--red:#d03030;
+--border:rgba(0,0,20,0.1)
+}
+[data-theme="gamer"]{
+--bg:#000a08;--bg2:#001510;--bg3:#001a12;--card:#001e18;--card2:#002820;
+--text:#00ffcc;--text2:#00cc99;--text3:#008866;
+--purple:#00ffaa;--purple2:#00ffcc;--gold:#ffe600;--gold2:#fff200;
+--green:#00ff80;--cyan:#00eeff;--pink:#ff00aa;--red:#ff0044;
+--border:rgba(0,255,150,0.15)
+}
+[data-theme="minimal"]{
+--bg:#fafafa;--bg2:#f0f0f0;--bg3:#e8e8e8;--card:#fff;--card2:#f8f8f8;
+--text:#222;--text2:#666;--text3:#aaa;
+--purple:#555;--purple2:#333;--gold:#888;--gold2:#666;
+--green:#333;--cyan:#444;--pink:#555;--red:#444;
+--border:rgba(0,0,0,0.08)
+}
+[data-theme="colorful"]{
+--bg:#1a0533;--bg2:#2a0844;--bg3:#350a55;--card:#3d0d60;--card2:#4a1070;
+--text:#fff;--text2:#e0b0ff;--text3:#c080ff;
+--purple:#b060ff;--purple2:#d090ff;--gold:#ffd700;--gold2:#ffe080;
+--green:#60ff90;--cyan:#60e0ff;--pink:#ff60c0;--red:#ff6060;
+--border:rgba(255,180,255,0.15)
+}
+body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;font-size:14px;min-height:600px;transition:background .3s,color .3s}
+.app{max-width:480px;margin:0 auto;padding:0 0 80px}
+.header{background:var(--bg2);border-bottom:1px solid var(--border);padding:12px 16px;position:sticky;top:0;z-index:100;display:flex;align-items:center;gap:10px}
+.header-title{font-size:16px;font-weight:600;color:var(--purple2);flex:1}
+.coin-badge{display:flex;align-items:center;gap:5px;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:4px 10px;font-size:13px;font-weight:600;color:var(--gold2)}
+.coin-badge .coin-icon{font-size:16px}
+.level-badge{background:linear-gradient(135deg,var(--purple),var(--purple2));border-radius:20px;padding:4px 10px;font-size:12px;font-weight:600;color:#fff}
+.tabs{display:flex;background:var(--bg2);border-top:1px solid var(--border);position:fixed;bottom:0;width:100%;max-width:480px;z-index:100}
+.tab{flex:1;padding:10px 4px;text-align:center;cursor:pointer;color:var(--text3);font-size:11px;font-weight:500;border-top:2px solid transparent;transition:all .2s;background:none;border-left:none;border-right:none;border-bottom:none}
+.tab.active{color:var(--purple2);border-top-color:var(--purple2)}
+.tab-icon{font-size:20px;display:block}
+.page{padding:16px;display:none}
+.page.active{display:block}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:12px;transition:background .3s}
+.card2{background:var(--card2);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:12px}
+.card-title{font-size:13px;font-weight:600;color:var(--text2);margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px}
+.input-row{display:flex;gap:8px;margin-bottom:10px}
+.input-row input,.input-row select{flex:1;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px 10px;color:var(--text);font-size:13px;outline:none}
+.input-row input:focus,.input-row select:focus{border-color:var(--purple)}
+.btn{background:var(--purple);color:#fff;border:none;border-radius:var(--radius-sm);padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s}
+.btn:active{transform:scale(.97)}
+.btn-sm{padding:5px 10px;font-size:12px;border-radius:6px}
+.btn-green{background:var(--green);color:#000}
+.btn-gold{background:var(--gold);color:#000}
+.btn-danger{background:var(--red);color:#fff}
+.btn-outline{background:transparent;border:1px solid var(--border);color:var(--text2)}
+.task-item{display:flex;align-items:center;gap:10px;padding:10px;background:var(--card2);border-radius:var(--radius-sm);margin-bottom:8px}
+.task-name{flex:1;font-size:13px}
+.task-diff{font-size:11px;padding:2px 7px;border-radius:10px;font-weight:600}
+.diff-easy{background:rgba(46,204,113,.2);color:var(--green)}
+.diff-med{background:rgba(245,166,35,.2);color:var(--gold2)}
+.diff-hard{background:rgba(255,82,82,.2);color:var(--red)}
+.timer-display{text-align:center;padding:20px 0}
+.timer-num{font-size:56px;font-weight:700;color:var(--text);letter-spacing:-2px;font-variant-numeric:tabular-nums}
+.timer-label{font-size:12px;color:var(--text3);margin-top:4px}
+.timer-options{display:flex;gap:8px;margin-bottom:14px}
+.timer-opt{flex:1;background:var(--card2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 6px;text-align:center;cursor:pointer;transition:all .2s}
+.timer-opt.selected{border-color:var(--purple);background:rgba(124,92,191,.15)}
+.timer-opt .opt-time{font-size:15px;font-weight:700;color:var(--text)}
+.timer-opt .opt-coins{font-size:11px;color:var(--gold2);margin-top:2px}
+.timer-controls{display:flex;gap:8px;justify-content:center}
+.progress-bar-wrap{background:var(--bg2);border-radius:4px;height:6px;margin:8px 0;overflow:hidden}
+.progress-bar{height:100%;background:var(--purple2);border-radius:4px;transition:width .5s}
+.xp-bar{height:6px;background:var(--bg2);border-radius:4px;overflow:hidden;margin:6px 0}
+.xp-fill{height:100%;background:linear-gradient(90deg,var(--purple),var(--cyan));border-radius:4px;transition:width .5s}
+.stat-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--border);font-size:13px}
+.stat-row:last-child{border-bottom:none}
+.stat-val{font-weight:600;color:var(--purple2)}
+.theme-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.theme-card{background:var(--card2);border:2px solid var(--border);border-radius:var(--radius-sm);padding:12px;cursor:pointer;text-align:center;transition:all .2s;position:relative}
+.theme-card.active-theme{border-color:var(--purple2)}
+.theme-card.locked{opacity:.5;cursor:default}
+.theme-swatch{width:40px;height:40px;border-radius:8px;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.theme-name{font-size:12px;font-weight:600}
+.theme-req{font-size:10px;color:var(--text3);margin-top:2px}
+.lock-badge{position:absolute;top:6px;right:6px;font-size:12px}
+.rest-options{display:flex;gap:10px;margin-top:10px}
+.rest-card{flex:1;background:var(--card2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;text-align:center}
+.rest-time{font-size:20px;font-weight:700;color:var(--cyan)}
+.rest-cost{font-size:13px;color:var(--gold2);margin:2px 0}
+.rest-limit{font-size:11px;color:var(--text3)}
+.reward-popup{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);background:var(--card);border:2px solid var(--purple2);border-radius:var(--radius);padding:24px 32px;text-align:center;z-index:200;transition:transform .3s cubic-bezier(.34,1.56,.64,1);box-shadow:0 0 40px rgba(124,92,191,.4)}
+.reward-popup.show{transform:translate(-50%,-50%) scale(1)}
+.reward-coins{font-size:40px;font-weight:700;color:var(--gold2)}
+.reward-msg{font-size:14px;color:var(--text2);margin-top:4px}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:190;display:none}
+.overlay.show{display:block}
+.levelup-popup{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);background:var(--card);border:2px solid var(--gold2);border-radius:var(--radius);padding:24px 32px;text-align:center;z-index:200;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.levelup-popup.show{transform:translate(-50%,-50%) scale(1)}
+.lv-num{font-size:50px;font-weight:700;color:var(--gold2)}
+.lv-title{font-size:18px;font-weight:600;color:var(--text);margin-top:4px}
+.lv-sub{font-size:13px;color:var(--text3);margin-top:6px}
+.empty-state{text-align:center;color:var(--text3);padding:24px;font-size:13px}
+.rest-banner{background:rgba(0,211,211,.1);border:1px solid var(--cyan);border-radius:var(--radius-sm);padding:10px 14px;margin-bottom:12px;display:none;align-items:center;gap:10px}
+.rest-banner.show{display:flex}
+.rest-banner-time{font-size:22px;font-weight:700;color:var(--cyan);font-variant-numeric:tabular-nums}
+.section-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.section-title{font-size:15px;font-weight:600}
+.today-stat{background:var(--card2);border-radius:var(--radius-sm);padding:8px 12px;display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--text2)}
+.today-stat strong{color:var(--purple2)}
+</style>
+
+<div class="app" id="app">
+<div class="header">
+  <span class="header-title">FocoApp</span>
+  <div class="coin-badge"><span class="coin-icon">🪙</span><span id="coin-display">0</span></div>
+  <div class="level-badge" id="level-display">Lv.1</div>
+</div>
+
+<div id="page-tarefas" class="page active">
+  <div class="card">
+    <div class="card-title">Nova Tarefa</div>
+    <div class="input-row">
+      <input type="text" id="task-input" placeholder="Nome da tarefa..." />
+    </div>
+    <div class="input-row">
+      <select id="task-diff">
+        <option value="easy">Fácil — 5 moedas</option>
+        <option value="med">Média — 10 moedas</option>
+        <option value="hard">Difícil — 20 moedas</option>
+      </select>
+      <button class="btn" onclick="addTask()">+ Adicionar</button>
+    </div>
+  </div>
+  <div class="section-header">
+    <span class="section-title">Tarefas Pendentes</span>
+    <span id="tasks-count" class="today-stat"><strong>0</strong> pendentes</span>
+  </div>
+  <div id="task-list"></div>
+</div>
+
+<div id="page-estudos" class="page">
+  <div class="rest-banner" id="rest-banner">
+    <span style="font-size:20px">😌</span>
+    <div style="flex:1">
+      <div style="font-size:12px;color:var(--text2);font-weight:600">DESCANSO ATIVO</div>
+      <div class="rest-banner-time" id="rest-timer-display">05:00</div>
+    </div>
+    <button class="btn btn-sm btn-outline" onclick="skipRest()">Pular</button>
+  </div>
+  <div class="card">
+    <div class="card-title">Sessão de Estudo</div>
+    <div class="timer-options" id="timer-options">
+      <div class="timer-opt selected" onclick="selectTimer(this,10,5)" data-min="10" data-coins="5">
+        <div class="opt-time">10 min</div>
+        <div class="opt-coins">+5 moedas</div>
+      </div>
+      <div class="timer-opt" onclick="selectTimer(this,25,15)" data-min="25" data-coins="15">
+        <div class="opt-time">25 min</div>
+        <div class="opt-coins">+15 moedas</div>
+      </div>
+      <div class="timer-opt" onclick="selectTimer(this,50,40)" data-min="50" data-coins="40">
+        <div class="opt-time">50 min</div>
+        <div class="opt-coins">+40 moedas</div>
+      </div>
+    </div>
+    <div class="timer-display">
+      <div class="timer-num" id="timer-display">10:00</div>
+      <div class="timer-label" id="timer-label">pronto para iniciar</div>
+    </div>
+    <div class="progress-bar-wrap"><div class="progress-bar" id="timer-progress" style="width:100%"></div></div>
+    <div class="timer-controls">
+      <button class="btn" id="btn-start" onclick="toggleTimer()">▶ Iniciar</button>
+      <button class="btn btn-outline btn-sm" onclick="resetTimer()">Resetar</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Comprar Descanso</div>
+    <div style="font-size:12px;color:var(--text3);margin-bottom:10px">Disponível apenas durante o estudo</div>
+    <div class="rest-options">
+      <div class="rest-card">
+        <div style="font-size:18px">☕</div>
+        <div class="rest-time">5 min</div>
+        <div class="rest-cost">🪙 5 moedas</div>
+        <div class="rest-limit" id="rest5-limit">máx 2/dia</div>
+        <button class="btn btn-sm" style="margin-top:8px;width:100%" onclick="buyRest(5,5)">Comprar</button>
+      </div>
+      <div class="rest-card">
+        <div style="font-size:18px">🛋️</div>
+        <div class="rest-time">10 min</div>
+        <div class="rest-cost">🪙 10 moedas</div>
+        <div class="rest-limit" id="rest10-limit">máx 1/dia</div>
+        <button class="btn btn-sm" style="margin-top:8px;width:100%" onclick="buyRest(10,10)">Comprar</button>
+      </div>
+    </div>
+  </div>
+  <div class="card2">
+    <div class="section-header">
+      <span class="card-title">Hoje</span>
+      <span class="today-stat">Total: <strong id="today-study">0 min</strong></span>
+    </div>
+    <div class="stat-row"><span>Sessões concluídas</span><span class="stat-val" id="sessions-count">0</span></div>
+    <div class="stat-row"><span>Descansos usados (5min)</span><span class="stat-val" id="rest5-used">0/2</span></div>
+    <div class="stat-row"><span>Descansos usados (10min)</span><span class="stat-val" id="rest10-used">0/1</span></div>
+  </div>
+</div>
+
+<div id="page-config" class="page">
+  <div class="card">
+    <div class="card-title">Progresso</div>
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+      <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--purple2));display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:#fff" id="level-circle">1</div>
+      <div style="flex:1">
+        <div style="font-size:15px;font-weight:600" id="level-name">Iniciante</div>
+        <div style="font-size:12px;color:var(--text3)" id="xp-label">0 / 100 moedas para o próximo nível</div>
+        <div class="xp-bar"><div class="xp-fill" id="xp-fill" style="width:0%"></div></div>
+      </div>
+    </div>
+    <div class="stat-row"><span>Moedas totais ganhas</span><span class="stat-val" id="total-coins-stat">0</span></div>
+    <div class="stat-row"><span>Tarefas concluídas</span><span class="stat-val" id="tasks-done-stat">0</span></div>
+    <div class="stat-row"><span>Total estudado</span><span class="stat-val" id="total-study-stat">0 min</span></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Temas</div>
+    <div class="theme-grid" id="theme-grid"></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Loja de Recompensas</div>
+    <div id="shop-list"></div>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="switchTab('tarefas',this)"><span class="tab-icon">📋</span>Tarefas</button>
+  <button class="tab" onclick="switchTab('estudos',this)"><span class="tab-icon">📚</span>Estudos</button>
+  <button class="tab" onclick="switchTab('config',this)"><span class="tab-icon">⚙️</span>Progresso</button>
+</div>
+</div>
+
+<div class="overlay" id="overlay" onclick="closePopup()"></div>
+<div class="reward-popup" id="reward-popup">
+  <div style="font-size:36px" id="reward-icon">🪙</div>
+  <div class="reward-coins" id="reward-amount">+10</div>
+  <div class="reward-msg" id="reward-msg">Tarefa concluída!</div>
+  <button class="btn btn-sm" style="margin-top:14px" onclick="closePopup()">Continuar</button>
+</div>
+<div class="levelup-popup" id="levelup-popup">
+  <div style="font-size:30px">🏆</div>
+  <div class="lv-num" id="lv-num">2</div>
+  <div class="lv-title" id="lv-title">Focado</div>
+  <div class="lv-sub" id="lv-sub">Continue evoluindo!</div>
+  <button class="btn btn-gold btn-sm" style="margin-top:14px" onclick="closeLevelup()">Incrível!</button>
+</div>
+
+<script>
+const THEMES = [
+  {id:'dark',name:'Escuro',icon:'🌙',bg:'#0f0f1a',req:null,type:'default'},
+  {id:'light',name:'Claro',icon:'🌞',bg:'#f5f7ff',req:null,type:'default'},
+  {id:'minimal',name:'Minimalista',icon:'🧊',bg:'#fafafa',req:null,type:'default'},
+  {id:'gamer',name:'Gamer',icon:'🎮',bg:'#000a08',req:{type:'level',val:2},type:'unlock'},
+  {id:'colorful',name:'Colorido',icon:'🎨',bg:'#1a0533',req:{type:'coins',val:50},type:'unlock'},
+];
+const LEVEL_NAMES = {1:'Iniciante',2:'Aprendiz',3:'Concentrado',4:'Disciplinado',5:'Focado',7:'Avançado',10:'Mestre do Foco'};
+const SHOP = [
+  {id:'double',name:'Dobrar Moedas (1h)',desc:'Dobra todas as moedas por 1 hora',cost:30,icon:'⚡'},
+  {id:'rain',name:'Sons de Chuva',desc:'Fundo sonoro relaxante (visual)',cost:20,icon:'🌧️'},
+  {id:'lofi',name:'Lo-Fi Vibes',desc:'Estética lo-fi no app (visual)',cost:25,icon:'🎵'},
+  {id:'forest',name:'Sons de Floresta',desc:'Natureza para focar',cost:20,icon:'🌿'},
+];
+
+let state = {
+  coins:0,level:1,xp:0,totalCoins:0,tasksDone:0,totalStudy:0,
+  tasks:[],unlockedThemes:['dark','light','minimal'],activeTheme:'dark',
+  purchasedShop:[],
+  timer:{running:false,remaining:600,total:600,coins:5,mins:10},
+  rest:{running:false,remaining:0,total:0,used5:0,used10:0},
+  sessions:0,todayStudy:0,doubleCoins:false
+};
+let timerInterval=null, restInterval=null;
+
+function load(){try{const s=localStorage.getItem('focoapp2');if(s){const d=JSON.parse(s);Object.assign(state,d)}}catch(e){}render()}
+function save(){try{localStorage.setItem('focoapp2',JSON.stringify(state))}catch(e){}}
+
+function getLevelName(l){let n='Iniciante';for(const k of Object.keys(LEVEL_NAMES)){if(l>=parseInt(k))n=LEVEL_NAMES[k];};return n}
+
+function addCoins(amount,multiplied=false){
+  const mult=state.doubleCoins?2:1;
+  const actual=multiplied?amount:amount*mult;
+  state.coins+=actual;state.xp+=actual;state.totalCoins+=actual;
+  const prevLevel=state.level;
+  while(state.xp>=100){state.xp-=100;state.level++;}
+  if(state.level>prevLevel){setTimeout(()=>showLevelUp(state.level),400);}
+  save();renderHeader();renderProgress();
+  return actual;
+}
+
+function renderHeader(){
+  document.getElementById('coin-display').textContent=state.coins;
+  document.getElementById('level-display').textContent='Lv.'+state.level;
+}
+
+function renderProgress(){
+  document.getElementById('level-circle').textContent=state.level;
+  document.getElementById('level-name').textContent=getLevelName(state.level);
+  const toNext=100-state.xp;
+  document.getElementById('xp-label').textContent=state.xp+' / 100 — faltam '+toNext+' para nível '+(state.level+1);
+  document.getElementById('xp-fill').style.width=(state.xp)+'%';
+  document.getElementById('total-coins-stat').textContent=state.totalCoins;
+  document.getElementById('tasks-done-stat').textContent=state.tasksDone;
+  document.getElementById('total-study-stat').textContent=state.totalStudy+' min';
+}
+
+function addTask(){
+  const v=document.getElementById('task-input').value.trim();
+  if(!v)return;
+  const d=document.getElementById('task-diff').value;
+  const coins={easy:5,med:10,hard:20}[d];
+  state.tasks.push({id:Date.now(),name:v,diff:d,coins});
+  document.getElementById('task-input').value='';
+  save();renderTasks();
+}
+function completeTask(id){
+  const idx=state.tasks.findIndex(t=>t.id===id);
+  if(idx<0)return;
+  const t=state.tasks[idx];
+  state.tasks.splice(idx,1);
+  state.tasksDone++;
+  const earned=addCoins(t.coins);
+  showReward(earned,'Tarefa concluída!','🎯');
+  renderTasks();
+}
+function renderTasks(){
+  const list=document.getElementById('task-list');
+  const labels={easy:'Fácil',med:'Média',hard:'Difícil'};
+  const cls={easy:'diff-easy',med:'diff-med',hard:'diff-hard'};
+  if(!state.tasks.length){list.innerHTML='<div class="empty-state">Nenhuma tarefa — adicione uma acima!</div>';document.getElementById('tasks-count').innerHTML='<strong>0</strong> pendentes';return;}
+  list.innerHTML=state.tasks.map(t=>`
+    <div class="task-item">
+      <span class="task-diff ${cls[t.diff]}">${labels[t.diff]}</span>
+      <span class="task-name">${t.name}</span>
+      <span style="font-size:12px;color:var(--gold2);margin-right:4px">+${t.coins}</span>
+      <button class="btn btn-green btn-sm" onclick="completeTask(${t.id})">✓</button>
+    </div>`).join('');
+  document.getElementById('tasks-count').innerHTML=`<strong>${state.tasks.length}</strong> pendentes`;
+}
+
+let selectedMins=10,selectedCoins=5;
+function selectTimer(el,mins,coins){
+  if(state.timer.running)return;
+  document.querySelectorAll('.timer-opt').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedMins=mins;selectedCoins=coins;
+  state.timer={running:false,remaining:mins*60,total:mins*60,coins,mins};
+  renderTimer();save();
+}
+function toggleTimer(){
+  if(state.rest.running)return;
+  if(!state.timer.running){
+    state.timer.running=true;
+    document.getElementById('btn-start').textContent='⏸ Pausar';
+    timerInterval=setInterval(tickTimer,1000);
+  } else {
+    state.timer.running=false;
+    document.getElementById('btn-start').textContent='▶ Continuar';
+    clearInterval(timerInterval);
+  }
+  save();
+}
+function tickTimer(){
+  if(state.timer.remaining<=0){
+    clearInterval(timerInterval);
+    state.timer.running=false;
+    state.timer.remaining=0;
+    state.sessions++;state.todayStudy+=state.timer.mins;state.totalStudy+=state.timer.mins;
+    const earned=addCoins(state.timer.coins);
+    showReward(earned,'Sessão concluída! Incrível!','⏱️');
+    document.getElementById('btn-start').textContent='▶ Iniciar';
+    renderStudyStats();renderTimer();save();return;
+  }
+  state.timer.remaining--;
+  renderTimer();
+  if(state.timer.remaining%30===0)save();
+}
+function resetTimer(){
+  clearInterval(timerInterval);
+  state.timer.running=false;
+  state.timer.remaining=state.timer.total;
+  document.getElementById('btn-start').textContent='▶ Iniciar';
+  renderTimer();save();
+}
+function renderTimer(){
+  const r=state.timer.remaining;
+  const m=Math.floor(r/60),s=r%60;
+  document.getElementById('timer-display').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+  const pct=state.timer.total>0?(r/state.timer.total*100):100;
+  document.getElementById('timer-progress').style.width=pct+'%';
+  const lbl=state.timer.running?'em andamento':(r===state.timer.total?'pronto para iniciar':'pausado');
+  document.getElementById('timer-label').textContent=lbl;
+}
+function buyRest(mins,cost){
+  if(!state.timer.running){alert('Inicie o estudo primeiro!');return;}
+  if(state.coins<cost){alert('Moedas insuficientes!');return;}
+  if(mins===5&&state.rest.used5>=2){alert('Limite diário de descanso de 5min atingido!');return;}
+  if(mins===10&&state.rest.used10>=1){alert('Limite diário de descanso de 10min atingido!');return;}
+  state.coins-=cost;
+  if(mins===5)state.rest.used5++;else state.rest.used10++;
+  clearInterval(timerInterval);state.timer.running=false;
+  document.getElementById('btn-start').textContent='▶ Continuar';
+  state.rest.running=true;state.rest.remaining=mins*60;state.rest.total=mins*60;
+  document.getElementById('rest-banner').classList.add('show');
+  restInterval=setInterval(tickRest,1000);
+  renderStudyStats();renderHeader();save();
+}
+function tickRest(){
+  if(state.rest.remaining<=0){
+    clearInterval(restInterval);
+    state.rest.running=false;
+    document.getElementById('rest-banner').classList.remove('show');
+    document.getElementById('timer-label').textContent='descanso concluído — continue!';
+    save();return;
+  }
+  state.rest.remaining--;
+  const m=Math.floor(state.rest.remaining/60),s=state.rest.remaining%60;
+  document.getElementById('rest-timer-display').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+}
+function skipRest(){clearInterval(restInterval);state.rest.running=false;document.getElementById('rest-banner').classList.remove('show');save();}
+function renderStudyStats(){
+  document.getElementById('sessions-count').textContent=state.sessions;
+  document.getElementById('today-study').textContent=state.todayStudy+' min';
+  document.getElementById('rest5-used').textContent=state.rest.used5+'/2';
+  document.getElementById('rest10-used').textContent=state.rest.used10+'/1';
+}
+
+function renderThemes(){
+  const grid=document.getElementById('theme-grid');
+  grid.innerHTML=THEMES.map(t=>{
+    const unlocked=state.unlockedThemes.includes(t.id);
+    const active=state.activeTheme===t.id;
+    const reqText=t.req?(t.req.type==='level'?'Nível '+t.req.val:t.req.val+' moedas'):'';
+    const canUnlock=t.req&&!unlocked;
+    return `<div class="theme-card ${active?'active-theme':''} ${!unlocked?'locked':''}" onclick="${unlocked?'setTheme("'+t.id+'")':canUnlock?'buyTheme("'+t.id+'")':''}">
+      ${!unlocked?'<span class="lock-badge">🔒</span>':''}
+      <div class="theme-swatch" style="background:${t.bg}">${t.icon}</div>
+      <div class="theme-name">${t.name}</div>
+      ${active?'<div class="theme-req" style="color:var(--green)">Ativo</div>':''}
+      ${!unlocked&&t.req?`<div class="theme-req">Req: ${reqText}</div>`:''}
+    </div>`;
+  }).join('');
+}
+function setTheme(id){
+  state.activeTheme=id;
+  document.getElementById('app').setAttribute('data-theme',id);
+  save();renderThemes();
+}
+function buyTheme(id){
+  const t=THEMES.find(x=>x.id===id);
+  if(!t||!t.req)return;
+  if(t.req.type==='level'&&state.level<t.req.val){alert('Você precisa ser nível '+t.req.val+'!');return;}
+  if(t.req.type==='coins'&&state.coins<t.req.val){alert('Você precisa de '+t.req.val+' moedas!');return;}
+  if(t.req.type==='coins'){state.coins-=t.req.val;renderHeader();}
+  state.unlockedThemes.push(id);
+  setTheme(id);save();
+}
+
+function renderShop(){
+  const list=document.getElementById('shop-list');
+  list.innerHTML=SHOP.map(item=>{
+    const owned=state.purchasedShop.includes(item.id);
+    return `<div class="stat-row">
+      <div style="display:flex;align-items:center;gap:8px">
+        <span style="font-size:18px">${item.icon}</span>
+        <div>
+          <div style="font-size:13px;font-weight:600">${item.name}</div>
+          <div style="font-size:11px;color:var(--text3)">${item.desc}</div>
+        </div>
+      </div>
+      ${owned?'<span style="font-size:12px;color:var(--green)">Comprado</span>':`<button class="btn btn-gold btn-sm" onclick="buyShop('${item.id}',${item.cost})">🪙 ${item.cost}</button>`}
+    </div>`;
+  }).join('');
+}
+function buyShop(id,cost){
+  if(state.coins<cost){alert('Moedas insuficientes!');return;}
+  state.coins-=cost;
+  state.purchasedShop.push(id);
+  if(id==='double'){state.doubleCoins=true;setTimeout(()=>{state.doubleCoins=false;save();},3600000);}
+  renderHeader();renderShop();save();
+  showReward(0,'Recompensa desbloqueada!','🎉');
+}
+
+function showReward(amount,msg,icon){
+  document.getElementById('reward-icon').textContent=icon||'🪙';
+  document.getElementById('reward-amount').textContent=amount>0?'+'+amount+' moedas':'';
+  document.getElementById('reward-msg').textContent=msg;
+  document.getElementById('reward-popup').classList.add('show');
+  document.getElementById('overlay').classList.add('show');
+  if(amount>0)setTimeout(closePopup,2200);
+}
+function closePopup(){
+  document.getElementById('reward-popup').classList.remove('show');
+  document.getElementById('overlay').classList.remove('show');
+}
+function showLevelUp(level){
+  document.getElementById('lv-num').textContent=level;
+  document.getElementById('lv-title').textContent=getLevelName(level);
+  document.getElementById('lv-sub').textContent='Você chegou ao nível '+level+'!';
+  document.getElementById('levelup-popup').classList.add('show');
+  document.getElementById('overlay').classList.add('show');
+}
+function closeLevelup(){
+  document.getElementById('levelup-popup').classList.remove('show');
+  document.getElementById('overlay').classList.remove('show');
+  renderThemes();
+}
+
+function switchTab(page,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  btn.classList.add('active');
+  if(page==='config'){renderThemes();renderShop();renderProgress();}
+}
+
+function render(){
+  document.getElementById('app').setAttribute('data-theme',state.activeTheme||'dark');
+  renderHeader();renderTasks();renderTimer();renderStudyStats();renderProgress();
+}
+
+load();
+</script>
